@@ -1,0 +1,18 @@
+version: "3.9"
+
+
+services:
+  notifications_db:
+    image: postgres:15-alpine
+    container_name: notifications_postgres_db
+    environment:
+      POSTGRES_USER: auth_admin
+      POSTGRES_PASSWORD: "1234"
+      POSTGRES_DB: notifications_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - notifications_db_data:/var/lib/postgresql/data
+
+volumes:
+    notifications_db_data:
